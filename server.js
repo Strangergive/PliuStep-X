@@ -7,7 +7,7 @@ const crypto=require('node:crypto');
 const ROOT=__dirname;
 function loadEnv(){const file=path.join(ROOT,'.env');if(!fs.existsSync(file))return;for(const line of fs.readFileSync(file,'utf8').split(/\r?\n/)){const m=line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);if(m&&!process.env[m[1]])process.env[m[1]]=m[2].replace(/^['"]|['"]$/g,'')}}
 loadEnv();
-const PORT=Number(process.env.PORT||3000),APP_URL=(process.env.APP_URL||process.env.PUBLIC_URL||`http://localhost:${PORT}`).replace(/\/$/,'');
+const PORT=Number(process.env.PORT||3000),APP_URL=(process.env.APP_URL||process.env.RENDER_EXTERNAL_URL||process.env.PUBLIC_URL||`http://localhost:${PORT}`).replace(/\/$/,'');
 const SMTP_HOST=process.env.SMTP_HOST||'',SMTP_PORT=Number(process.env.SMTP_PORT||587),SMTP_USER=process.env.SMTP_USER||'',SMTP_PASS_RAW=process.env.SMTP_PASS||'',SMTP_PASS=SMTP_HOST==='smtp.gmail.com'?SMTP_PASS_RAW.replace(/\s/g,''):SMTP_PASS_RAW,SMTP_FROM=process.env.SMTP_FROM||SMTP_USER;
 const DATA_DIR=process.env.DATA_DIR||ROOT;fs.mkdirSync(DATA_DIR,{recursive:true});
 const DATA_FILE=path.join(DATA_DIR,'online-data.json'),USERS_FILE=path.join(DATA_DIR,'member-accounts.json');
