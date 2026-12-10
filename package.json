@@ -1,0 +1,8 @@
+{
+  "name": "pliustep-x-newgen-crew-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PliuStep X NewGen crew roster and online check-in board",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
